@@ -1,0 +1,27 @@
+syntax = "proto3";
+
+package plugin;
+
+option go_package = "github.com/hashicorp/go-plugin/internal/plugin";
+
+// GRPCBroker is responsible for brokering connections by unique ID.
+//
+// The plugin may request a connection with a given ID to the host process.
+// Once this has been negotiated, a connection is opened and the host
+// responds with connection information.
+service GRPCBroker {
+    rpc StartStream(stream ConnInfo) returns (stream ConnInfo);
+}
+
+message ConnInfo {
+    uint32 service_id = 1;
+    string network = 2;
+    string address = 3;
+
+    message Knock {
+        bool success = 1;
+        string error = 2;
+    }
+
+    Knock knock = 4;
+}

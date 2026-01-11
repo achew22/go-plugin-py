@@ -1,0 +1,12 @@
+syntax = "proto3";
+
+package plugin;
+
+import "common.proto";
+
+option go_package = "github.com/hashicorp/go-plugin/internal/plugin";
+
+// GRPCController is responsible for controlling the plugin.
+service GRPCController {
+    rpc Shutdown(Empty) returns (Empty);
+}

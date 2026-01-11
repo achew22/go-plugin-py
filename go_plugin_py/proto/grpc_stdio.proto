@@ -1,0 +1,24 @@
+syntax = "proto3";
+
+package plugin;
+
+import "common.proto";
+
+option go_package = "github.com/hashicorp/go-plugin/internal/plugin";
+
+// GRPCStdio is a service that is streamed to the plugin to stream back
+// stdout/stderr from the plugin.
+service GRPCStdio {
+    rpc StreamStdio(Empty) returns (stream StdioData);
+}
+
+message StdioData {
+    enum Channel {
+        INVALID = 0;
+        STDOUT = 1;
+        STDERR = 2;
+    }
+
+    Channel channel = 1;
+    bytes data = 2;
+}
