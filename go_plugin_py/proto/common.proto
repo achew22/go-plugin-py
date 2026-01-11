@@ -1,0 +1,9 @@
+syntax = "proto3";
+
+package plugin;
+
+option go_package = "github.com/hashicorp/go-plugin/internal/plugin";
+
+// Common empty message used across services
+message Empty {
+}
